@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+
+  <!-- FOUC prevention: apply saved theme before CSS loads (Requirement 4.5) -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('tld_theme');
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        // localStorage unavailable — default to light theme
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <span class="app-title">Life Dashboard</span>
+      <!-- Theme toggle widget -->
+      <section id="theme-section" class="widget theme-widget" aria-label="Theme toggle">
+        <button
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          type="button"
+          aria-label="Toggle dark/light theme"
+          title="Toggle theme"
+        >
+          <span class="theme-icon theme-icon--light" aria-hidden="true">☀️</span>
+          <span class="theme-icon theme-icon--dark"  aria-hidden="true">🌙</span>
+        </button>
+      </section>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+
+    <!-- Greeting Widget -->
+    <section id="greeting-section" class="widget greeting-widget" aria-label="Greeting">
+      <div class="greeting-clock">
+        <time id="greeting-time" class="clock-time" aria-live="polite">--:--</time>
+        <time id="greeting-date" class="clock-date" aria-live="polite"></time>
+      </div>
+      <p id="greeting-message" class="greeting-message" aria-live="polite">Hello!</p>
+      <form id="greeting-name-form" class="greeting-name-form" autocomplete="off">
+        <label for="greeting-name-input" class="sr-only">Your name</label>
+        <input
+          type="text"
+          id="greeting-name-input"
+          class="greeting-name-input"
+          placeholder="Enter your name…"
+          maxlength="100"
+          aria-label="Enter your name"
+        />
+        <button type="submit" class="btn btn--primary">Save</button>
+      </form>
+    </section>
+
+    <!-- Timer Widget -->
+    <section id="timer-section" class="widget timer-widget" aria-label="Focus timer">
+      <h2 class="widget-title">Focus Timer</h2>
+      <div class="timer-display" aria-live="polite" aria-label="Remaining time">
+        <span id="timer-display">25:00</span>
+      </div>
+      <div class="timer-controls">
+        <button id="timer-start" class="btn btn--primary" type="button">Start</button>
+        <button id="timer-stop"  class="btn btn--secondary" type="button">Stop</button>
+        <button id="timer-reset" class="btn btn--secondary" type="button">Reset</button>
+      </div>
+      <form id="timer-duration-form" class="timer-duration-form" autocomplete="off">
+        <label for="timer-duration-input" class="timer-duration-label">Duration (minutes):</label>
+        <input
+          type="number"
+          id="timer-duration-input"
+          class="timer-duration-input"
+          min="1"
+          max="180"
+          value="25"
+          aria-label="Session duration in minutes"
+        />
+        <button type="submit" class="btn btn--secondary">Set</button>
+        <span id="timer-duration-error" class="error-msg" role="alert" aria-live="assertive"></span>
+      </form>
+    </section>
+
+    <!-- Todo Widget -->
+    <section id="todo-section" class="widget todo-widget" aria-label="To-do list">
+      <h2 class="widget-title">To-Do</h2>
+      <form id="todo-add-form" class="todo-add-form" autocomplete="off">
+        <label for="todo-title-input" class="sr-only">Task title</label>
+        <input
+          type="text"
+          id="todo-title-input"
+          class="todo-title-input"
+          placeholder="New task…"
+          maxlength="200"
+          aria-label="New task title"
+        />
+        <select
+          id="todo-priority-select"
+          class="todo-priority-select"
+          aria-label="Task priority"
+        >
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+          <option value="Low">Low</option>
+        </select>
+        <button type="submit" class="btn btn--primary">Add</button>
+        <span id="todo-add-error" class="error-msg" role="alert" aria-live="assertive"></span>
+      </form>
+      <div class="todo-sort-controls">
+        <label for="todo-sort-select" class="todo-sort-label">Sort by:</label>
+        <select id="todo-sort-select" class="todo-sort-select" aria-label="Sort tasks">
+          <option value="default">Default</option>
+          <option value="priority">Priority</option>
+        </select>
+      </div>
+      <ul id="todo-list" class="todo-list" aria-label="Task list" aria-live="polite">
+        <!-- Tasks rendered here by TodoWidget -->
+      </ul>
+    </section>
+
+    <!-- Quick Links Widget -->
+    <section id="quicklinks-section" class="widget quicklinks-widget" aria-label="Quick links">
+      <h2 class="widget-title">Quick Links</h2>
+      <form id="quicklinks-add-form" class="quicklinks-add-form" autocomplete="off">
+        <label for="quicklinks-label-input" class="sr-only">Link label</label>
+        <input
+          type="text"
+          id="quicklinks-label-input"
+          class="quicklinks-label-input"
+          placeholder="Label…"
+          maxlength="100"
+          aria-label="Quick link label"
+        />
+        <label for="quicklinks-url-input" class="sr-only">URL</label>
+        <input
+          type="text"
+          id="quicklinks-url-input"
+          class="quicklinks-url-input"
+          placeholder="https://…"
+          aria-label="Quick link URL"
+        />
+        <button type="submit" class="btn btn--primary">Add</button>
+        <span id="quicklinks-add-error" class="error-msg" role="alert" aria-live="assertive"></span>
+      </form>
+      <div id="quicklinks-list" class="quicklinks-list" aria-label="Quick link buttons" aria-live="polite">
+        <!-- Quick link buttons rendered here by QuickLinksWidget -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
